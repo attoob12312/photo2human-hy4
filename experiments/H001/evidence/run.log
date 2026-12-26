@@ -1,0 +1,8 @@
+[00:01:39] H001 experiment start (CPU only, synthetic data, no external weights)
+[00:01:39] python=3.13.14 numpy=2.5.5 scipy=1.18.1
+[00:01:50] S01 done in 10.5s | front=0.27px side=0.08px surf=0.202mm status=PASS (case 1/3)
+[00:02:01] S02 done in 10.7s | front=1.93px side=15.27px surf=8.008mm status=PASS (case 2/3)
+[00:02:11] S03 done in 10.9s | front=2.47px side=20.22px surf=11.326mm status=PASS (case 3/3)
+[00:02:11] CE01 mismatched identity control recorded (expected failure)
+[00:02:15] CE02 inconsistent-lateral-view control recorded
+[00:02:15] CE03 blank-input control recorded: {"status": "FAIL", "reason": "no_foreground_detected", "n_valid_rows": 0}

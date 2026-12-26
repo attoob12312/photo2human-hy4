@@ -1,0 +1,92 @@
+{
+  "blender_version": "5.3.1",
+  "bpy_module": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\Lib\\site-packages\\bpy\\5.3\\scripts\\modules\\bpy\\__init__.py",
+  "cases": [
+    {
+      "case_id": "S01",
+      "imported_object": "S01_recon",
+      "imported_vertices": 3458,
+      "imported_faces": 6912,
+      "dimensions_before": [
+        171.012,
+        229.666,
+        209.85
+      ],
+      "edited_vertex_index": 1674,
+      "vertex_before": [
+        0.0,
+        -3.7883,
+        114.9016
+      ],
+      "vertex_after": [
+        5.0,
+        -3.7883,
+        114.9016
+      ],
+      "vertex_edit_applied": true,
+      "subdiv_applied": true,
+      "vertices_after_subdiv": 20738,
+      "faces_after_subdiv": 20736,
+      "reexported": "S01_blender_edited.obj",
+      "reexport_bytes": 2241510
+    },
+    {
+      "case_id": "S02",
+      "imported_object": "S02_recon",
+      "imported_vertices": 3458,
+      "imported_faces": 6912,
+      "dimensions_before": [
+        191.556,
+        227.066,
+        209.85
+      ],
+      "edited_vertex_index": 1674,
+      "vertex_before": [
+        0.0,
+        -3.7454,
+        114.9016
+      ],
+      "vertex_after": [
+        5.0,
+        -3.7454,
+        114.9016
+      ],
+      "vertex_edit_applied": true,
+      "subdiv_applied": true,
+      "vertices_after_subdiv": 20738,
+      "faces_after_subdiv": 20736,
+      "reexported": "S02_blender_edited.obj",
+      "reexport_bytes": 2241861
+    },
+    {
+      "case_id": "S03",
+      "imported_object": "S03_recon",
+      "imported_vertices": 3458,
+      "imported_faces": 6912,
+      "dimensions_before": [
+        158.927,
+        228.38,
+        209.85
+      ],
+      "edited_vertex_index": 1674,
+      "vertex_before": [
+        0.0,
+        -3.7671,
+        114.9016
+      ],
+      "vertex_after": [
+        5.0,
+        -3.7671,
+        114.9016
+      ],
+      "vertex_edit_applied": true,
+      "subdiv_applied": true,
+      "vertices_after_subdiv": 20738,
+      "faces_after_subdiv": 20736,
+      "reexported": "S03_blender_edited.obj",
+      "reexport_bytes": 2240997
+    }
+  ],
+  "elapsed_s": 6.46,
+  "status": "PASS"
+}
