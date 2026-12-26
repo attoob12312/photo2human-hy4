@@ -1,0 +1,39 @@
+name: HY4 completion wake
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/H001/STATUS.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  send-wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Send fixed wake signal
+        env:
+          WAKE_GMAIL_USER: ${{ secrets.HY4_WAKE_GMAIL_USER }}
+          WAKE_GMAIL_APP_PASSWORD: ${{ secrets.HY4_WAKE_GMAIL_APP_PASSWORD }}
+          WAKE_TO: ${{ secrets.HY4_WAKE_TO }}
+          WAKE_SUBJECT: ${{ github.event_name == 'workflow_dispatch' && 'HY4_BRIDGE_WAKE_TEST' || 'HY4_BRIDGE_WAKE_H001' }}
+        run: |
+          python3 - <<'PY'
+          import os, smtplib, ssl
+          from email.message import EmailMessage
+          sender = os.environ["WAKE_GMAIL_USER"].strip()
+          password = os.environ["WAKE_GMAIL_APP_PASSWORD"].replace(" ", "")
+          recipient = os.environ["WAKE_TO"].strip()
+          if not sender or not password or not recipient:
+              raise SystemExit("Missing required repository secret")
+          msg = EmailMessage()
+          msg["From"] = sender
+          msg["To"] = recipient
+          msg["Subject"] = os.environ["WAKE_SUBJECT"]
+          msg.set_content("Wake signal only. Verify the HY4 H001 repository status independently.")
+          with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30, context=ssl.create_default_context()) as smtp:
+              smtp.login(sender, password)
+              smtp.send_message(msg)
+          print("Wake signal sent.")
+          PY
