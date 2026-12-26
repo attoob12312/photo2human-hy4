@@ -1,6 +1,6 @@
 # Photo2Human · HY4 独立实验组
 
-**当前唯一任务：H002 READY** → [成熟人头底座实测](experiments/H002/TASK.md)。H001已完成，以下保留为历史说明，禁止继续运行或优化简化头；交接见 [BRIDGE.md](BRIDGE.md)。
+**当前唯一任务：H002 PAUSED（暂停，等待明确恢复通知；不要领取或重启）** → [成熟人头底座实测](experiments/H002/TASK.md)。H001已完成，以下保留为历史说明，禁止继续运行或优化简化头；交接见 [BRIDGE.md](BRIDGE.md)。
 
 ## 先读这里（任务 H001）
 
