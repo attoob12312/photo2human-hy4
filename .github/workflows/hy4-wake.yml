@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'experiments/H001/STATUS.json'
+      - 'experiments/H002/STATUS.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,7 +17,7 @@ jobs:
           WAKE_GMAIL_USER: ${{ secrets.HY4_WAKE_GMAIL_USER }}
           WAKE_GMAIL_APP_PASSWORD: ${{ secrets.HY4_WAKE_GMAIL_APP_PASSWORD }}
           WAKE_TO: ${{ secrets.HY4_WAKE_TO }}
-          WAKE_SUBJECT: ${{ github.event_name == 'workflow_dispatch' && 'HY4_BRIDGE_WAKE_TEST' || 'HY4_BRIDGE_WAKE_H001' }}
+          WAKE_SUBJECT: ${{ github.event_name == 'workflow_dispatch' && 'HY4_BRIDGE_WAKE_TEST' || 'HY4_BRIDGE_WAKE_H002' }}
         run: |
           python3 - <<'PY'
           import os, smtplib, ssl
@@ -31,7 +31,7 @@ jobs:
           msg["From"] = sender
           msg["To"] = recipient
           msg["Subject"] = os.environ["WAKE_SUBJECT"]
-          msg.set_content("Wake signal only. Verify the HY4 H001 repository status independently.")
+          msg.set_content("Wake signal only. Verify the HY4 H002 repository status independently.")
           with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30, context=ssl.create_default_context()) as smtp:
               smtp.login(sender, password)
               smtp.send_message(msg)
